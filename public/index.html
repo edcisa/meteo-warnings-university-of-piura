@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Titulares periodísticos de clima y sismos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="badge">Fuentes oficiales + IA</p>
+        <h1>Titulares periodísticos a partir de avisos y reportes oficiales</h1>
+        <p>
+          Consulta avisos meteorológicos del SENAMHI y el último sismo en Perú para generar
+          titulares claros, rápidos y útiles para cobertura periodística.
+        </p>
+      </section>
+
+      <section class="tabs">
+        <button id="tab-avisos" class="tab-button tab-button-active" type="button">Avisos meteorológicos</button>
+        <button id="tab-sismos" class="tab-button" type="button">Sismos Perú sin IA</button>
+      </section>
+
+      <section id="panel-avisos" class="tab-panel tab-panel-active">
+      <section class="panel">
+        <div class="row">
+          <button id="btn-cargar" class="btn">Cargar avisos</button>
+          <label>
+            Limite
+            <input id="limit" type="number" min="3" max="30" value="10" />
+          </label>
+        </div>
+
+        <div id="estado" class="estado">Listo para consultar avisos.</div>
+        <p class="fuente">
+          Fuente de scraping:
+          <a id="fuente-scraping" href="#" target="_blank" rel="noopener noreferrer">No cargada</a>
+        </p>
+
+        <div id="avisos" class="avisos"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Generación automática</h2>
+        <p>Selecciona un aviso y genera un titular resumido en base a la fuente oficial.</p>
+        <button id="btn-redactar" class="btn btn-accent">Generar titular</button>
+        <p id="loading-redaccion" class="loading loading-hidden" aria-live="polite">
+          Generando titular... esperando respuesta de OpenAI.
+        </p>
+      </section>
+
+      <section class="panel salida">
+        <h2>Titular generado</h2>
+        <h3 id="titular"></h3>
+        <p id="contador-titular" class="contador"></p>
+        <p class="fuente">
+          Fuente del aviso redactado:
+          <a id="fuente-redaccion" href="#" target="_blank" rel="noopener noreferrer">No disponible</a>
+        </p>
+      </section>
+      </section>
+
+      <section id="panel-sismos" class="tab-panel">
+        <section class="panel">
+          <h2>Último sismo en Perú</h2>
+          <p>Genera un titular sin IA usando una plantilla fija basada en la fuente oficial del IGP.</p>
+          <button id="btn-sismo" class="btn btn-accent">Generar titular de sismo</button>
+          <p id="loading-sismo" class="loading loading-hidden" aria-live="polite">
+            Consultando último sismo oficial del IGP...
+          </p>
+          <div id="estado-sismo" class="estado">Listo para consultar el último sismo.</div>
+          <p class="fuente">
+            Fuente oficial:
+            <a id="fuente-sismo" href="#" target="_blank" rel="noopener noreferrer">No cargada</a>
+          </p>
+        </section>
+
+        <section class="panel salida">
+          <h2>Titular de sismo</h2>
+          <h3 id="titular-sismo"></h3>
+          <p id="contador-titular-sismo" class="contador"></p>
+          <p id="detalle-sismo" class="fuente"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Generar noticia con IA</h2>
+          <p>Compara zero-shot, one-shot y few-shot sobre el mismo sismo oficial para aprender diferencias de prompting.</p>
+          <div class="row">
+            <button id="btn-zero-shot" class="btn">Ejecutar zero-shot</button>
+            <button id="btn-one-shot" class="btn">Ejecutar one-shot</button>
+            <button id="btn-few-shot" class="btn">Ejecutar few-shot</button>
+          </div>
+          <p id="loading-sismo-ia" class="loading loading-hidden" aria-live="polite">
+            Generando noticia de sismo con IA...
+          </p>
+          <div id="estado-sismo-ia" class="estado">Listo para comparar prompts con IA.</div>
+        </section>
+
+        <section class="prompts-grid">
+          <article class="panel salida prompt-card">
+            <h3>Zero-shot</h3>
+            <pre id="prompt-zero-shot" class="prompt-view"></pre>
+            <p id="resultado-zero-shot" class="resultado-ia"></p>
+          </article>
+          <article class="panel salida prompt-card">
+            <h3>One-shot</h3>
+            <pre id="prompt-one-shot" class="prompt-view"></pre>
+            <p id="resultado-one-shot" class="resultado-ia"></p>
+          </article>
+          <article class="panel salida prompt-card">
+            <h3>Few-shot</h3>
+            <pre id="prompt-few-shot" class="prompt-view"></pre>
+            <p id="resultado-few-shot" class="resultado-ia"></p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
