@@ -1,75 +1,88 @@
-# Redactor de noticias meteorologicas (Node.js + OpenAI)
+# Meteo Warnings University of Piura
 
-Web en Node.js que:
+Aplicación web en Node.js para apoyo a la cobertura periodística con fuentes oficiales de Perú.
 
-- Extrae avisos meteorologicos desde SENAMHI mediante web scraping.
-- Permite elegir un aviso y enviar su contenido a OpenAI.
-- Redacta una noticia con estilo definido por prompt engineering.
+La herramienta permite:
+
+- consultar avisos meteorológicos vigentes del SENAMHI mediante web scraping,
+- generar titulares periodísticos breves con OpenAI a partir del contenido oficial del aviso,
+- consultar el último sismo reportado por el IGP,
+- comparar ejemplos didácticos de prompting para redactar un texto breve sobre sismos.
+
+## Marco institucional
+
+Este desarrollo se ha realizado en el marco de un proyecto de cooperación entre la Universidad Carlos III de Madrid (UC3M) y la Universidad de Piura (UDEP), financiado por la UC3M.
 
 ## Requisitos
 
-- Node.js 18+
-- API key de OpenAI
+- Node.js 18 o superior
+- una clave válida de OpenAI para las funciones con IA
 
-## Instalacion
+## Instalación
 
 ```bash
 npm install
 ```
 
-## Configuracion
+## Configuración
 
-1. Copia variables de entorno:
+1. Crea el archivo de entorno a partir del ejemplo:
 
 ```bash
 cp .env.example .env
 ```
 
-2. Edita `.env` y coloca tu clave:
+2. Define tu configuración en `.env`:
 
 ```env
-OPENAI_API_KEY=tu_api_key_real
+PORT=3000
+OPENAI_API_KEY=tu_api_key_aqui
+OPENAI_MODEL=gpt-4o-mini
 ```
 
-## Ejecutar en desarrollo
+## Ejecución
+
+Desarrollo:
 
 ```bash
 npm run dev
 ```
 
-## Ejecutar en produccion
+Producción local:
 
 ```bash
 npm start
 ```
 
-Abre en tu navegador:
+La aplicación queda disponible en:
 
 - http://localhost:3000
 
-## Endpoints
+## Funcionalidades principales
 
-- `GET /api/avisos?limit=10`: lista avisos desde SENAMHI.
-- `GET /api/avisos?limit=10&departamento=piura`: lista avisos y permite filtrar por departamento.
-- `GET /api/departamentos`: devuelve departamentos disponibles segun SENAMHI.
-- `POST /api/aviso-detalle`: obtiene detalle de un aviso.
-- `POST /api/redactar`: redacta noticia con OpenAI.
+### Avisos meteorológicos
 
-### Ejemplo de `POST /api/redactar`
+- carga avisos vigentes desde SENAMHI,
+- muestra el enlace de la fuente oficial,
+- permite seleccionar un aviso concreto,
+- genera un titular con límite de caracteres a partir del contenido oficial del aviso.
 
-```json
-{
-  "avisoUrl": "https://www.senamhi.gob.pe/?p=aviso-meteorologico-vigente&a=2026&b=26782&c=00&d=SENA",
-  "estiloPrompt": "Redacta con tono de alerta preventiva para publico general de Piura.",
-  "formato": "tweet"
-}
-```
+### Sismos en Perú
 
-`formato` puede ser:
+- consulta el último sismo desde la API pública oficial del IGP,
+- genera un titular sin IA a partir de una plantilla fija,
+- permite ejecutar ejemplos de zero-shot, one-shot y few-shot para fines didácticos.
 
-- `tweet`: salida equivalente a un tweet (maximo 280 caracteres).
-- `corta`: noticia corta (1 o 2 parrafos breves).
+## Endpoints principales
 
-## Nota legal y tecnica
+- `GET /api/health`: estado básico del servicio.
+- `GET /api/config`: estado de la configuración de OpenAI.
+- `GET /api/avisos?limit=10`: lista avisos vigentes del SENAMHI.
+- `POST /api/aviso-detalle`: obtiene el detalle de un aviso concreto.
+- `POST /api/redactar`: genera un titular a partir de un aviso meteorológico.
+- `GET /api/sismos/ultimo`: obtiene el último sismo reportado por el IGP.
+- `POST /api/sismos/redactar-ia`: genera un texto breve sobre sismos con prompting didáctico.
 
-Esta aplicacion depende de la estructura HTML de SENAMHI. Si SENAMHI cambia su maquetado, sera necesario ajustar selectores del scraper.
+## Nota técnica
+
+La parte de scraping depende de la estructura HTML publicada por SENAMHI. Si el sitio cambia su maquetación o sus selectores, será necesario actualizar el scraper.

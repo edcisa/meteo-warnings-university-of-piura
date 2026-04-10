@@ -1,7 +1,7 @@
 {
   "name": "piura_periodismo_noticiasavisos",
   "version": "1.0.0",
-  "description": "Web para redactar noticias meteorologicas desde avisos SENAMHI usando OpenAI",
+  "description": "Meteo Warnings University of Piura: aplicación para titulares meteorológicos y sismos con fuentes oficiales",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",
